@@ -37,6 +37,18 @@ La base de datos cuenta con tres entidades principales:
 
 Las cafeterías se relacionan con productos y reseñas.
 
+## Levantar base de datos
+```sh
+docker compose up
+```
+
+## Conectar a base de datos via terminal y consultar tablas
+```sh
+docker exec -it ID psql -U postgres -d DescubrirCafeterias
+docker \dt
+docker \d cafeterias
+```
+
 ## Estado del proyecto
 
 Actualmente se encuentra en desarrollo.
