@@ -1,12 +1,14 @@
-require("dotenv").config();
+import "dotenv/config";
 
 //IMPORTACIONES Y CONFIG. DEL SERVIDOR
-const express = require("express");
-const pool = require("./db");
+import express from "express";
+import pool from "./db.js";
+import { router as resenasRouter } from "./controladores/resenas.js"
 
 const app = express();
 
 app.use(express.json());
+app.use("/resenas", resenasRouter);
 
 const port = 3000;
 
