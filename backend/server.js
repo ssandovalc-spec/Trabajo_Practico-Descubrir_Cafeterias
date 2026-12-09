@@ -3,12 +3,14 @@ import "dotenv/config";
 //IMPORTACIONES Y CONFIG. DEL SERVIDOR
 import express from "express";
 import pool from "./db.js";
-import { router as resenasRouter } from "./controladores/resenas.js"
+import { router as resenasRouter } from "./controladores/resenas.js";
+import { router as productosRouter } from "./controladores/productos.js";
 
 const app = express();
 
 app.use(express.json());
 app.use("/resenas", resenasRouter);
+app.use("/productos", productosRouter);
 
 const port = 3000;
 
@@ -209,185 +211,6 @@ app.delete("/cafeterias/:id", async (req, res) => {
 // CRUD DE PRODUCTOS
 // ==============
 
-//OBTENER TODOS LOS PRODUCTOS
-app.get("/productos", async (req, res) => {
-
-    try {
-        const resultado = await pool.query("SELECT * FROM productos");
-    
-    res.json(resultado.rows);
-    }
-
-    catch (error) {
-        console.error(error);
-
-        res.status(500).json({
-            mensaje: "Error al obtener los productos"
-        });
-    }
-});
-
-
-//OBTENER UN PRODUCTO POR ID
-app.get("/productos/:id", async (req, res) => {
-    const id = parseInt(req.params.id);
-
-    try {
-        const resultado = await pool.query("SELECT * FROM productos WHERE id=$1", [id]);
-
-        if (resultado.rows.length === 0) {
-            return res.status(404).json({
-                mensaje: "producto no encontrado"
-            });
-        }
-
-        res.json(resultado.rows[0]);
-    }
-
-    catch (error) {
-        console.error(error);
-
-        res.status(500).json({
-            mensaje: "Error al obtener el producto"
-        });
-    }
-});
-
-//CREAR UN PRODUCTO
-app.post("/productos", async (req, res) => {
-    const {
-        nombre, 
-        descripcion, 
-        precio, 
-        categoria, 
-        id_cafeteria, 
-        restricciones_alimentarias, 
-        } = req.body;
-
-    try {
-        const resultado = await pool.query(
-            `INSERT INTO productos (
-                nombre, 
-                descripcion, 
-                precio, 
-                categoria, 
-                id_cafeteria, 
-                restricciones_alimentarias 
-            ) VALUES ($1, $2, $3, $4, $5, $6)
-            RETURNING *`,
-            [
-                nombre, 
-                descripcion, 
-                precio, 
-                categoria, 
-                id_cafeteria, 
-                restricciones_alimentarias
-            ]
-        );
-
-        res.status(201).json({
-            mensaje: "producto creado correctamente",
-            producto: resultado.rows[0]
-        });
-    }
-
-    catch (error) {
-        console.error(error);
-
-        res.status(500).json({
-            mensaje: "Error al crear el producto"
-        });
-    }
-});
-
-
-//MODIFICAR UN PRODUCTO
-app.put("/productos/:id", async (req, res) => {
-    const id = parseInt(req.params.id);
-
-    const {
-        nombre, 
-        descripcion, 
-        precio, 
-        categoria, 
-        id_cafeteria, 
-        restricciones_alimentarias
-    } = req.body;
-
-    try {
-        const resultado = await pool.query(
-            `UPDATE productos
-            SET nombre = $1,
-                descripcion = $2,
-                precio = $3,
-                categoria = $4,
-                id_cafeteria = $5,
-                restricciones_alimentarias = $6
-            WHERE id = $7
-            RETURNING *`,
-            [
-                nombre, 
-                descripcion, 
-                precio, 
-                categoria, 
-                id_cafeteria, 
-                restricciones_alimentarias,
-                id
-            ]
-        );
-
-        if (resultado.rows.length === 0) {
-            return res.status(404).json({
-                mensaje: "Producto no encontrado"
-            });
-        }
-
-        res.json({
-            mensaje: "Producto actualizado correctamente",
-            producto: resultado.rows[0]
-        });
-    }
-
-    catch (error) {
-        console.error(error);
-
-        res.status(500).json({
-            mensaje: "Error al actualizar el producto"
-        });
-    }
-});
-
-
-//BORRAR UN PRODUCTO
-app.delete("/productos/:id", async (req, res) => {
-    const id = parseInt(req.params.id);
-
-    try {
-        const resultado = await pool.query(
-            "DELETE FROM productos WHERE id = $1 RETURNING *",
-            [id]
-        );
-
-        if (resultado.rows.length === 0) {
-            return res.status(404).json({
-                mensaje: "Producto no encontrado"
-            });
-        }
-
-        res.json({
-            mensaje: "Producto eliminado correctamente",
-            producto: resultado.rows[0]
-        });
-    }
-
-    catch (error) {
-        console.error(error);
-
-        res.status(500).json({
-            mensaje: "Error al eliminar el producto"
-        });
-    }
-});
 
 
 // ==============
@@ -573,4 +396,3 @@ app.delete("/resenas/:id", async (req, res) => {
 app.listen(port, () => {
     console.log(`Servidor funcionando en http://localhost:${port}`);
 });
-
