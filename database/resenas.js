@@ -7,12 +7,12 @@ export async function getResenas() {
 }
 
 // Inserta una nueva reesena en la tabla resenas y devuelve la fila insertada
-export async function agregarResena(nombre, titulo, descripcion, id_cafeteria, valoracion, fecha) {
+export async function agregarResena(nombre, titulo, descripcion, id_cafeteria, valoracion) {
     const resultado = await pool.query(
-        "INSERT INTO resenas (nombre_usuario, titulo, descripcion, id_cafeteria, valoracion, fecha) \
-        VALUES ($1, $2, $3, $4, $5, $6) \
+        "INSERT INTO resenas (nombre_usuario, titulo, descripcion, id_cafeteria, valoracion) \
+        VALUES ($1, $2, $3, $4, $5) \
         RETURNING *",
-        [nombre, titulo, descripcion, id_cafeteria, valoracion, fecha]
+        [nombre, titulo, descripcion, id_cafeteria, valoracion]
     );
 
     return resultado.rows[0];

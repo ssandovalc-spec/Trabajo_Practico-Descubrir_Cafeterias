@@ -1,8 +1,60 @@
 const tabla = document.getElementById("tabla-resenas");
 
+// Muestra un loader mientras se carga la información
+const mostrarLoader = () => {
+    const loader = document.getElementById("loader");
+    loader.showModal();
+}
+
+// Oculta el loader cuando se termina de cargar la información
+const ocultarLoader = () => {
+    const loader = document.getElementById("loader");
+    loader.close();
+}
+
+// Agrega una reseña al backend y devuelve el resultado de la operación
+const agregarResenaDesdeFormulario = async (event) => {
+    const nombre = event.target["nombre-usuario"].value;
+    const titulo = event.target.titulo.value;
+    const descripcion = event.target.descripcion.value;
+    const id_cafeteria = Number(event.target.cafeteria.value);
+    const valoracion = Number(event.target.valoracion.value);
+    mostrarLoader();
+    const bodyData = {
+        nombre,
+        titulo,
+        descripcion,
+        id_cafeteria,
+        valoracion
+    };
+    //console.log("Agregando reseña: ", bodyData);
+    try{
+        const data = await fetch("/resenas/", {
+        method: "POST",
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body : JSON.stringify(bodyData)
+        });
+        const resultado = await data.json();
+        if (!data.ok) {
+            throw new Error(resultado.error || "No se pudo agregar la reseña");
+        }
+        document.getElementById("modalDeCargaResenas").close();
+        await cargarResenas();
+    } catch (error) {
+        console.error("Error al agregar reseña: ", error);
+    } finally {
+        ocultarLoader();
+    }
+}
+
+document.getElementById("formDeCargaResenas").addEventListener("submit", agregarResenaDesdeFormulario);
+
 // Abre el modal de carga de resenas
 function abrirModalDeCargaResenas(){
-    console.log("Abrir modal de carga de reseñas");
+    const dialog = document.getElementById("modalDeCargaResenas");
+    dialog.showModal();
 }
 
 // Abre el modal de filtrado de resenas
@@ -15,8 +67,9 @@ function abrirModalDeModificarResenas(){
     console.log("Abrir modal de modificacion de reseñas");
 }
 
+// Elimina una reseña por id y devuelve el resultado de la operación
 async function eliminarResena(id){
-    console.log("Eliminar reseña con id: " + id);
+    //console.log("Eliminar reseña con id: " + id);
     const data = await fetch('/resenas/eliminar', {
         method: 'POST',
         headers: {
@@ -25,7 +78,7 @@ async function eliminarResena(id){
         body: JSON.stringify({ id: id })
     });
     const resultado = await data.json();
-    console.log("Resultado de eliminar reseña: ", resultado);
+    //console.log("Resultado de eliminar reseña: ", resultado);
     return resultado;
 }
 
