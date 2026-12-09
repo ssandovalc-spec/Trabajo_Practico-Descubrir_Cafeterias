@@ -108,9 +108,10 @@ footer p {
 
 .card-list {
     display: grid;
-    grid-template-columns: repeat(5, 200px);
+    grid-template-rows: repeat(5, 50px);
+    grid-template-columns: repeat(1, 1fr);
     justify-content: space-between;
-    row-gap: 10px;
+    column-gap: 10px;
 }
 
 .row {
@@ -146,4 +147,14 @@ footer p {
     display: flex ;
     flex-direction: row;
     justify-content: space-between;
+}
+
+.resena {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
 }
