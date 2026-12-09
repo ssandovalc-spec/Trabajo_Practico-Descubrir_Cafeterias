@@ -2,6 +2,7 @@ import "dotenv/config";
 
 //IMPORTACIONES Y CONFIG. DEL SERVIDOR
 import express from "express";
+import { fileURLToPath } from "node:url";
 import pool from "./db.js";
 import { router as resenasRouter } from "./controladores/resenas.js"
 
@@ -14,8 +15,12 @@ const port = 3000;
 
 //RUTA PRINCIPAL
 app.get("/", (req, res) => {
-    res.send("Bienvenido a descubrir cafeterias!");
+    // Envia el archivo index.html al navegador
+    res.sendFile(fileURLToPath(new URL("../frontend/index.html", import.meta.url)));
 });
+
+// Agrega los archivos estáticos de la carpeta frontend para que puedan ser accedidos desde el navegador
+app.use(express.static(fileURLToPath(new URL("../frontend", import.meta.url))));
 
 // ==============
 // CRUD DE CAFETERIAS

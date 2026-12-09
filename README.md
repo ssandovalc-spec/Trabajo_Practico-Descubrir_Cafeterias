@@ -37,24 +37,25 @@ La base de datos cuenta con tres entidades principales:
 
 Las cafeterías se relacionan con productos y reseñas.
 
-## Levantar Backend
-Completo:
+## Como levantar
+
+### Backend completo:
 ```sh
 make run-backend
 ```
-Levantar base de datos:
+### Base de datos:
 ```sh
 make start-db
 o
 cd ./backend && docker-compose up -d
 ```
-Levantar servidor:
+### Servidor:
 ```sh
 make start-backend
 o
 cd ./backend && npm run start
 ```
-Detener base de datos:
+### Detener base de datos:
 ```sh
 make stop-db
 o
