@@ -15,8 +15,18 @@ function abrirModalDeModificarResenas(){
     console.log("Abrir modal de modificacion de reseñas");
 }
 
-function eliminarResena(id){
+async function eliminarResena(id){
     console.log("Eliminar reseña con id: " + id);
+    const data = await fetch('/resenas/eliminar', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ id: id })
+    });
+    const resultado = await data.json();
+    console.log("Resultado de eliminar reseña: ", resultado);
+    return resultado;
 }
 
 // Elimina una reseña por id y recarga la tabla de reseñas
