@@ -107,7 +107,7 @@ function agregarResenaATabla(id, nombre, titulo, descripcion, id_cafeteria, valo
     tabla.appendChild(div);
 }
 
-// Carga las resenas desde el backend y las muestra en una tabla en el frontend
+// Carga todas las resenas desde el backend y las muestra en una tabla en el frontend
 async function cargarResenas() {
     let resenas = await fetch('/resenas');
     resenas = await resenas.json();
