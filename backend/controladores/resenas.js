@@ -1,5 +1,5 @@
 import express from "express";
-import { getResenas, agregarResena } from "../../database/resenas.js";
+import { getResenas, agregarResena, eliminarResena } from "../../database/resenas.js";
 
 export const router = express.Router();
 
@@ -62,4 +62,14 @@ router.post("/", async (req, res) => {
 
 // Actualizar
 
-// Eliminar
+// Eliminar una resena por id
+router.post("/eliminar", async (req, res) => {
+    const id = req.body.id;
+    if (id === undefined) {
+        res.status(400).json({ error: "falta el id" });
+        return;
+    }
+    const resultado = await eliminarResena(id);
+    res.json({ resultado });
+  }
+);

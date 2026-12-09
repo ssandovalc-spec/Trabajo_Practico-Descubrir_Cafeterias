@@ -17,3 +17,9 @@ export async function agregarResena(nombre, titulo, descripcion, id_cafeteria, v
 
     return resultado.rows[0];
 }
+
+// Elimina una reseña por id y devuelve la fila eliminada
+export async function eliminarResena(id){
+    const resultado = await pool.query("DELETE FROM resenas WHERE id = $1 RETURNING *", [id]);
+    return resultado.rows[0];
+}
