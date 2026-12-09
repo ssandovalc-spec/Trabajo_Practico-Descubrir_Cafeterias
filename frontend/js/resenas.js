@@ -51,6 +51,46 @@ const agregarResenaDesdeFormulario = async (event) => {
 
 document.getElementById("formDeCargaResenas").addEventListener("submit", agregarResenaDesdeFormulario);
 
+const modificarResenaDesdeFormulario = async (event) => {
+    event.preventDefault();
+    const form = event.target;
+    const id = Number(form.elements["resena-id"].value);
+    const nombre = form.elements["nombre-usuario"].value;
+    const titulo = form.elements.titulo.value;
+    const descripcion = form.elements.descripcion.value;
+    const id_cafeteria = Number(form.elements.cafeteria.value);
+    const valoracion = Number(form.elements.valoracion.value);
+    mostrarLoader();
+    const bodyData = {
+        nombre,
+        titulo,
+        descripcion,
+        id_cafeteria,
+        valoracion
+    };
+    try {
+        const response = await fetch(`/resenas/${id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(bodyData)
+        });
+        const resultado = await response.json();
+        if (!response.ok) {
+            throw new Error(resultado.error || "No se pudo modificar la reseña");
+        }
+        document.getElementById("modalDeModificarResenas").close();
+        await cargarResenas();
+    } catch (error) {
+        console.error("Error al modificar reseña:", error);
+    } finally {
+        ocultarLoader();
+    }
+}
+
+document.getElementById("formDeModificarResena").addEventListener("submit", modificarResenaDesdeFormulario);
+
 // Abre el modal de carga de resenas
 function abrirModalDeCargaResenas(){
     const dialog = document.getElementById("modalDeCargaResenas");
@@ -63,8 +103,15 @@ function abrirModalDeFiltrarResenas(){
 }
 
 // Abre el modal de modificacion de resenas
-function abrirModalDeModificarResenas(){
-    console.log("Abrir modal de modificacion de reseñas");
+function abrirModalDeModificarResenas(resena){
+    const form = document.getElementById("formDeModificarResena");
+    form.elements["resena-id"].value = resena.id;
+    form.elements["nombre-usuario"].value = resena.nombre;
+    form.elements.titulo.value = resena.titulo;
+    form.elements.descripcion.value = resena.descripcion;
+    form.elements.cafeteria.value = resena.id_cafeteria;
+    form.elements.valoracion.value = resena.valoracion;
+    document.getElementById("modalDeModificarResenas").showModal();
 }
 
 // Elimina una reseña por id y devuelve el resultado de la operación
@@ -101,9 +148,12 @@ function agregarResenaATabla(id, nombre, titulo, descripcion, id_cafeteria, valo
         <p><strong>ID Cafetería:</strong> ${id_cafeteria}</p>
         <p><strong>Valoración:</strong> ${valoracion}</p>
         <p><strong>Fecha:</strong> ${fecha}</p>
-        <button onclick="abrirModalDeModificarResenas()"> Modificar </button>
+        <button class="modificar-resena"> Modificar </button>
         <button onclick="eliminarResenaDesdeBotonTablaResenas(${id})"> Eliminar </button>
     `;
+    div.querySelector(".modificar-resena").addEventListener("click", () => {
+        abrirModalDeModificarResenas({ id, nombre, titulo, descripcion, id_cafeteria, valoracion });
+    });
     tabla.appendChild(div);
 }
 

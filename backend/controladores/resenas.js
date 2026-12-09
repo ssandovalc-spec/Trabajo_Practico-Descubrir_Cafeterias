@@ -1,5 +1,6 @@
 import express from "express";
-import { getResenas, agregarResena, eliminarResena } from "../../database/resenas.js";
+import { getResenas, agregarResena, eliminarResena, modificarResena } from "../../database/resenas.js";
+import { validarCafeteria } from "./productos.js";
 
 export const router = express.Router();
 
@@ -55,8 +56,32 @@ router.post("/", async (req, res) => {
     res.status(201).json({ resultado: resena });
 });
 
+// Modificar una reseña por id
+router.put("/:id", async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({ error: "ID debe ser un numero entero positivo" });
+    }
 
-// Actualizar
+    const error = validarResena(req.body);
+    if (error) {
+        return res.status(400).json({ error });
+    }
+
+    const errorCafeteria= await validarCafeteria(req.body.id_cafeteria);
+    if (errorCafeteria) {
+        return res.status(400).json({ error: errorCafeteria});
+    }
+
+    const {nombre, titulo, descripcion, id_cafeteria, valoracion} = req.body;
+    const resena = await modificarResena(id, nombre, titulo, descripcion, id_cafeteria, valoracion);
+
+    if (!resena) {
+        return res.status(404).json({ error: "Reseña no encontrada" });
+    }
+
+    res.json({ resultado: resena});
+});
 
 // Eliminar una resena por id
 router.post("/eliminar", async (req, res) => {

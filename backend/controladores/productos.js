@@ -46,7 +46,8 @@ function validarProducto(body) {
     return null;
 }
 
-async function validarCafeteria(id) {
+// TODO: Tal vez estaria bueno mover esto a database/cafeterias.js y exportarlo para que pueda ser usado en productos y resenas
+export async function validarCafeteria(id) {
     const existe = await existeCafeteria(id);
     
     if (!existe) {

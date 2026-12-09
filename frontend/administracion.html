@@ -79,6 +79,44 @@
                     </div>
                     </form>
                 </dialog>
+                <dialog id="modalDeModificarResenas">
+                    <form method="dialog" id="formDeModificarResena">
+                        <div class="formContainer" >
+                        <h2>
+                            Modifique la reseña
+                        </h2>
+                        <input type="hidden" name="resena-id"/>
+                        <div>
+                        <label for="titulo">titulo</label>
+                        <input id="titulo" name="titulo" required placeholder="Muy rico"/>
+                        </div>
+
+                        <div>
+                        <label for="nombre-usuario">nombre del usuario</label>
+                        <input type="text" id="nombre-usuario" name="nombre-usuario" required placeholder="Juan Pérez"/>
+                        </div>
+
+                        <div>
+                        <label for="descripcion">descripcion</label>
+                        <input type="text" id="descripcion" name="descripcion" required placeholder="La mejor cafetería de la ciudad"/>
+                        </div>
+
+                        <div>
+                        <label for="valoracion">valoración</label>
+                        <input type="number" id="valoracion" name="valoracion" required/>
+                        </div>
+
+                        <div>
+                        <label for="cafeteria">cafetería</label>
+                        <input type="number" id="cafeteria" name="cafeteria" required/>
+                        </div>
+
+                        <button type="submit">
+                            Guardar
+                        </button>
+                    </div>
+                    </form>
+                </dialog>
             </section>
 
             <dialog id="loader">
