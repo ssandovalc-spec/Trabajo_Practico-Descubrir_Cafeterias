@@ -40,6 +40,7 @@ export async function eliminarProducto(id) {
     return resultado.rows[0];
 }
 
+//TODO: Tal vez estaria bueno mover esto a database/cafeterias.js y exportarlo para que pueda ser usado en productos y resenas
 // Comprobar si existe cafeteria
 export async function existeCafeteria(id) {
     const resultado = await pool.query("SELECT id FROM cafeterias WHERE id = $1", [id]);

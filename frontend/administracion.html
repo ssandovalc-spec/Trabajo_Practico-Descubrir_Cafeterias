@@ -31,11 +31,107 @@
                 <form>
                 </form>
             </section>
+
+            <section class="gestion-resenas">
+                <h2>Gestionar reseñas</h2>
+                <div class="container">
+                    <div class="row">
+                        <h2>Reseñas</h2>
+                        <button onclick="abrirModalDeCargaResenas()"> Agregar reseña </button>
+                        <button onclick="abrirModalDeFiltrarResenas()"> Filtrar reseñas </button>
+                    </div>
+                    <div class="card-list" id="tabla-resenas"></div>
+                </div>
+                <dialog id="modalDeCargaResenas">
+                    <form method="dialog" id="formDeCargaResenas">
+                        <div class="formContainer" >
+                        <h2>
+                            Ingrese la reseña
+                        </h2>
+                        <div>
+                        <label for="titulo">titulo</label>
+                        <input id="titulo" name="titulo" required placeholder="Muy rico"/>
+                        </div>
+
+                        <div>
+                        <label for="nombre-usuario">nombre del usuario</label>
+                        <input type="text" id="nombre-usuario" name="nombre-usuario" required placeholder="Juan Pérez"/>
+                        </div>
+
+                        <div>
+                        <label for="descripcion">descripcion</label>
+                        <input type="text" id="descripcion" name="descripcion" required placeholder="La mejor cafetería de la ciudad"/>
+                        </div>
+
+                        <div>
+                        <label for="valoracion">valoración</label>
+                        <input type="number" id="valoracion" name="valoracion" required/>
+                        </div>
+
+                        <div>
+                        <label for="cafeteria">cafetería</label>
+                        <input type="number" id="cafeteria" name="cafeteria" required/>
+                        </div>
+
+                        <button type="submit">
+                            Guardar
+                        </button>
+                    </div>
+                    </form>
+                </dialog>
+                <dialog id="modalDeModificarResenas">
+                    <form method="dialog" id="formDeModificarResena">
+                        <div class="formContainer" >
+                        <h2>
+                            Modifique la reseña
+                        </h2>
+                        <input type="hidden" name="resena-id"/>
+                        <div>
+                        <label for="titulo">titulo</label>
+                        <input id="titulo" name="titulo" required placeholder="Muy rico"/>
+                        </div>
+
+                        <div>
+                        <label for="nombre-usuario">nombre del usuario</label>
+                        <input type="text" id="nombre-usuario" name="nombre-usuario" required placeholder="Juan Pérez"/>
+                        </div>
+
+                        <div>
+                        <label for="descripcion">descripcion</label>
+                        <input type="text" id="descripcion" name="descripcion" required placeholder="La mejor cafetería de la ciudad"/>
+                        </div>
+
+                        <div>
+                        <label for="valoracion">valoración</label>
+                        <input type="number" id="valoracion" name="valoracion" required/>
+                        </div>
+
+                        <div>
+                        <label for="cafeteria">cafetería</label>
+                        <input type="number" id="cafeteria" name="cafeteria" required/>
+                        </div>
+
+                        <button type="submit">
+                            Guardar
+                        </button>
+                    </div>
+                    </form>
+                </dialog>
+            </section>
+
+            <dialog id="loader">
+                <h2>
+                    Cargando...
+                </h2>
+                <image src="https://media.tenor.com/On7kvXhzml4AAAAj/loading-gif.gif" alt="Cargando..."/>
+            </dialog>
         </main>
 
         <footer>
             <p>Descubrir Cafeterías 2026</p>
             <p>Descubrí nuevos lugares, disfrutá nuevos sabores.</p>
         </footer>
+
+        <script src="js/resenas.js"></script>
     </body>
 </html>
