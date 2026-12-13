@@ -74,7 +74,7 @@ function mostrarProductos() {
     // Creacion de tarjeta para cada producto
     productosFiltrados.forEach(producto => {
         const tarjeta = document.createElement("article");
-        tarjeta.classList.add("producto-card");
+        tarjeta.classList.add("tarjeta-producto");
 
         const nombre = document.createElement("h4");
         nombre.textContent = producto.nombre;
