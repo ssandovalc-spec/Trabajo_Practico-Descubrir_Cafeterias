@@ -1,6 +1,6 @@
 import express from "express";
 import { getResenas, agregarResena, eliminarResena, modificarResena } from "../../database/resenas.js";
-import { validarCafeteria } from "./productos.js";
+import { existeCafeteria } from "../../database/cafeterias.js";
 
 export const router = express.Router();
 
@@ -33,6 +33,16 @@ function validarResena(body) {
 
   if (!Number.isInteger(body.valoracion) || body.valoracion < 1 || body.valoracion > 5) {
     return "valoracion debe ser un número entero entre 1 y 5";
+  }
+
+  return null;
+}
+
+// Comprobar si existe la cafetería
+async function validarCafeteria(id) {
+  const existe = await existeCafeteria(id);
+  if (!existe) {
+  return "La cafeteria indicada no existe";
   }
 
   return null;
