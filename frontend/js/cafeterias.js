@@ -3,7 +3,7 @@ const contenedor = document.getElementById("contenedor-cafeterias");
 // OBTENER TODAS LAS CAFETERIAS
 async function cargarCafeterias() {
     try {
-        const respuesta = await fetch("http://localhost:3000/cafeterias");
+        const respuesta = await fetch("/cafeterias");
 
         if (!respuesta.ok) {
             throw new Error("No se pudieron cargar las cafeterías");
