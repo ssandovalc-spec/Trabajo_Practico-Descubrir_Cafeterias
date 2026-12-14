@@ -1,5 +1,6 @@
 import express from "express";
-import { getProductos, getProductoPorId, agregarProducto, existeCafeteria, modificarProducto, eliminarProducto } from "../../database/productos.js";
+import { getProductos, getProductoPorId, agregarProducto, modificarProducto, eliminarProducto } from "../../database/productos.js";
+import { existeCafeteria } from "../../database/cafeterias.js";
 
 export const router = express.Router();
 
@@ -46,10 +47,8 @@ function validarProducto(body) {
     return null;
 }
 
-// TODO: Tal vez estaria bueno mover esto a database/cafeterias.js y exportarlo para que pueda ser usado en productos y resenas
 export async function validarCafeteria(id) {
     const existe = await existeCafeteria(id);
-    
     if (!existe) {
         return "La cafeteria indicada no existe";
     }
