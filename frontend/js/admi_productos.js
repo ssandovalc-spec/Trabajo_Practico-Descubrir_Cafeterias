@@ -1,38 +1,15 @@
 // Elementos del HTML
-const selectorCafeteria = document.getElementById("cafeteriaSeleccionada");
 const listaProductos = document.getElementById("lista-productos");
 const modalProducto = document.getElementById("modalProducto");
 const formularioProducto = document.getElementById("formularioProducto");
 const btnAgregarProducto = document.getElementById("btnAgregarProducto");
 const btnCancelarProducto = document.getElementById("btnCancelarProducto");
 
+// Almacena el ID de la  cafeteria seleccionada
+let idCafeteriaSeleccionada = null;
 
 // Almacena los productos obtenidos del backend
 let productos =  [];
-
-async function cargarCafeterias() {
-    try {
-        const respuesta = await fetch("/cafeterias");
-
-        if (!respuesta.ok) {
-            throw new Error("No se pudieron cargar las cafeterias");
-        }
-
-        const cafeterias = await respuesta.json();
-
-        cafeterias.forEach(cafeteria => {
-            const opcion = document.createElement("option");
-
-            opcion.value = cafeteria.id;
-            opcion.textContent = cafeteria.nombre;
-
-            selectorCafeteria.append(opcion);
-        });
-
-    } catch (error) {
-        console.error("Error al cargar las  cafeterias:", error);
-    }
-}
 
 // Obtiene todos los productos del backend
 async function cargarProductos() {
@@ -56,10 +33,10 @@ async function cargarProductos() {
 
 // Muestra los productos de la cafeteria seleccionada
 function mostrarProductos() {
-    const idCafeteria = selectorCafeteria.value;
+    const idCafeteria = idCafeteriaSeleccionada;
     listaProductos.innerHTML = "";
 
-    if (idCafeteria === "")  {
+    if (idCafeteria === null)  {
         listaProductos.textContent = "Seleccioná una cafeteria para ver sus productos.";
         return;
     }
@@ -176,8 +153,8 @@ btnCancelarProducto.addEventListener("click", () => {
 formularioProducto.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
-    const idCafeteria = selectorCafeteria.value;
-    if (idCafeteria === "") {
+    const idCafeteria = idCafeteriaSeleccionada;
+    if (idCafeteria === null) {
         alert("Primero tenés que seleccionar una cafetería.");
         return;
     }
@@ -263,9 +240,11 @@ async function eliminarProducto(id) {
 }
 
 // Actualizamos el listado cuando se cambia de cafeteria
-selectorCafeteria.addEventListener("change", mostrarProductos);
+document.addEventListener("cafeteriaSeleccionada", (evento) => {
+    idCafeteriaSeleccionada = evento.detail.id;
+    mostrarProductos();
+});
 
 // Inicializacion
-cargarCafeterias();
 cargarProductos();
 cargarOpcionesProductos();
