@@ -16,14 +16,33 @@ visitantes.
 
 ```text
 descubrir_cafeterias/
+├── backend/
+│   ├── controladores/
+│   │   ├── cafeterias.js
+│   │   ├── productos.js
+│   │   └── resenas.js
+│   ├── db.js
+│   ├── package.json
+│   └── server.js
+├── database/
+│   ├── cafeterias.js
+│   ├── datos_iniciales.sql
+│   ├── productos.js
+│   ├── resenas.js
+│   └── schema.sql
 ├── frontend/
-│   ├── index.html
+│   ├── assets/
+│   ├── css/
+│   │   └── estilos.css
+│   ├── js/
+│   ├── administracion.html
 │   ├── cafeterias.html
 │   ├── detalle_cafeteria.html
-│   └── administracion.html
-├── database/
-│   ├── schema.sql
-│   └── datos_iniciales.sql
+│   └── index.html
+├── docker-compose.yaml
+├── .env.example
+├── Makefile
+├── package.json
 └── README.md
 ```
 
@@ -37,42 +56,60 @@ La base de datos cuenta con tres entidades principales:
 
 Las cafeterías se relacionan con productos y reseñas.
 
-## Como levantar
 
-### Backend completo:
+## Configuracion del proyecto
+1. Clonar el repositorio.
+2. Crear el archivo .env a partir del archivo de ejemplo:
+```sh
+cp .env.example .env
+```
+
+## Cómo ejecutar el proyecto
+Desde la carpeta principal:
+
+### Iniciar la base de datos
+Con Make:
+```sh
+make start-db
+```
+Con Docker Compose:
+```sh
+docker compose up -d postgres
+```
+### Iniciar el backend (servidor)
+Con Make:
+```sh
+make start-backend
+```
+Alternativa:
+```sh
+npm run start
+```
+### Iniciar ambos
+Con Make:
 ```sh
 make run-backend
 ```
-### Base de datos:
-```sh
-make start-db
-o
-cd ./backend && docker-compose up -d
-```
-### Servidor:
-```sh
-make start-backend
-o
-cd ./backend && npm run start
-```
-### Detener base de datos:
+El servidor estará disponible en:
+http://localhost:3000
+
+### Detener la base de datos
+Con Make:
 ```sh
 make stop-db
-o
+```
+Con Docker Compose:
+```sh
 docker compose down
 ```
 
-## Conectar a base de datos via terminal y consultar tablas
+## Conectar a base de datos desde la terminal
+Para conectarse a PostgreSQL:
 ```sh
-docker exec -it ID psql -U postgres -d DescubrirCafeterias
-docker \dt
-docker \d cafeterias
+docker exec -it NOMBRE_CONTENEDOR psql -U postgres -d DescubrirCafeterias
 ```
-
-## Estado del proyecto
-
-Actualmente se encuentra en desarrollo.
-
-Ya se incorporaron la estructura inicial del frontend y los archivos
-SQL para crear y cargar la base de datos. El backend y la integración
-entre los componentes se desarrollarán en las siguientes etapas.
+Dentro de PostgreSQL:
+```sh
+\dt
+\d cafeterias
+```
