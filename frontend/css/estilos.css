@@ -271,3 +271,37 @@ footer p {
     margin-top: 0;
     margin-bottom: 10px;
 }
+
+
+/* TARJETAS DE CAFETERÍAS EN EXPLORAR */
+.tarjeta-cafeteria {
+    background-color: #FFFDF8;
+    padding: 25px;
+    margin: 10px;
+    border: 1px solid #C9B69F;
+    border-radius: 10px;
+}
+
+.enlace-cafeteria {
+    text-decoration: none;
+    color: inherit;
+}
+
+.tarjeta-cafeteria h3 {
+    text-align: center;
+    color: #4B3025;
+    margin-bottom: 10px;
+}
+
+.tarjeta-cafeteria p {
+    color: #725747;
+}
+
+.enlace-cafeteria .tarjeta-cafeteria {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.enlace-cafeteria:hover .tarjeta-cafeteria {
+    transform: translateY(-5px);
+    box-shadow: black;
+}
