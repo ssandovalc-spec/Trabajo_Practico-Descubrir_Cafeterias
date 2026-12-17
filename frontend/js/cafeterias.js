@@ -1,4 +1,5 @@
 const contenedor = document.getElementById("contenedor-cafeterias");
+let cafeteriaEditando = null;
 
 // OBTENER TODAS LAS CAFETERIAS
 async function cargarCafeterias() {
@@ -12,6 +13,108 @@ async function cargarCafeterias() {
         const cafeterias = await respuesta.json();
 
         mostrarCafeterias(cafeterias);
+
+    } catch (error) {
+        console.error("Error:", error);
+    }
+}
+
+
+// CREAR O MODIFICAR UNA CAFETERIA
+async function crearCafeteria(event) {
+    event.preventDefault();
+
+    const cafeteria = {
+        nombre: document.getElementById("nombre").value,
+        descripcion: document.getElementById("descripcion").value,
+        telefono: document.getElementById("telefono").value,
+        tipo: document.getElementById("tipo").value,
+        ubicacion: document.getElementById("ubicacion").value,
+        horario_apertura: document.getElementById("horario_apertura").value,
+        horario_cierre: document.getElementById("horario_cierre").value
+    };
+
+    const metodo = cafeteriaEditando === null ? "POST" : "PUT";
+
+    const url = cafeteriaEditando === null
+        ? "/cafeterias"
+        : `/cafeterias/${cafeteriaEditando}`;
+
+    try {
+        const respuesta = await fetch(url, {
+            method: metodo,
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(cafeteria)
+        });
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudo guardar la cafetería");
+        }
+
+        cafeteriaEditando = null;
+
+        document.getElementById("formulario-cafeteria").reset();
+        document.getElementById("boton-guardar").textContent = "Crear cafetería";
+        document.getElementById("boton-cancelar").style.display = "none";
+
+        cargarCafeterias();
+
+    } catch (error) {
+        console.error("Error:", error);
+    }
+}
+
+
+// EDITAR UNA CAFETERIA
+function editarCafeteria(cafeteria) {
+    cafeteriaEditando = cafeteria.id;
+
+    document.getElementById("nombre").value = cafeteria.nombre;
+    document.getElementById("descripcion").value = cafeteria.descripcion || "";
+    document.getElementById("telefono").value = cafeteria.telefono || "";
+    document.getElementById("tipo").value = cafeteria.tipo;
+    document.getElementById("ubicacion").value = cafeteria.ubicacion || "";
+    document.getElementById("horario_apertura").value = cafeteria.horario_apertura || "";
+    document.getElementById("horario_cierre").value = cafeteria.horario_cierre || "";
+
+    document.getElementById("boton-guardar").textContent = "Guardar cambios";
+    document.getElementById("boton-cancelar").style.display = "inline-block";
+
+    document.getElementById("formulario-cafeteria").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// CANCELAR MODIFICACION
+function cancelarEdicion() {
+    cafeteriaEditando = null;
+
+    document.getElementById("formulario-cafeteria").reset();
+
+    document.getElementById("boton-guardar").textContent = "Crear cafetería";
+    document.getElementById("boton-cancelar").style.display = "none";
+}
+
+// ELIMINAR UNA CAFETERIA
+async function eliminarCafeteria(id) {
+    const confirmar = confirm("¿Estás seguro de que querés eliminar esta cafetería?");
+
+    if (!confirmar) {
+        return;
+    }
+
+    try {
+        const respuesta = await fetch(`/cafeterias/${id}`, {
+            method: "DELETE"
+        });
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudo eliminar la cafetería");
+        }
+
+        cargarCafeterias();
 
     } catch (error) {
         console.error("Error:", error);
@@ -46,11 +149,36 @@ function mostrarCafeterias(cafeterias) {
         horario.textContent =
             `Horario: ${cafeteria.horario_apertura || "No especificado"} - ${cafeteria.horario_cierre || "No especificado"}`;
 
-        tarjeta.append(nombre, descripcion, ubicacion, tipo, horario);
+        const botonModificar = document.createElement("button");
+        botonModificar.textContent = "Modificar";
+
+        botonModificar.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            editarCafeteria(cafeteria);
+        });
+
+        const botonEliminar = document.createElement("button");
+        botonEliminar.textContent = "Eliminar";
+
+        botonEliminar.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+
+            eliminarCafeteria(cafeteria.id);
+        });
+
+        tarjeta.append(nombre, descripcion, ubicacion, tipo, horario, botonModificar, botonEliminar);
         enlace.appendChild(tarjeta);
         contenedor.appendChild(enlace);
     });
 }
 
-
 cargarCafeterias();
+
+document.getElementById("formulario-cafeteria")
+    .addEventListener("submit", crearCafeteria);
+
+document.getElementById("boton-cancelar")
+    .addEventListener("click", cancelarEdicion);

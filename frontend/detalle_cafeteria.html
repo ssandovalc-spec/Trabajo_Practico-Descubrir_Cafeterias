@@ -46,9 +46,48 @@
             <section class="resenas-cafeteria">
                 <h2>Reseñas</h2>
 
+                <button type="button" id="btnAgregarResenaDetalle">Agregar reseña</button>
+
                 <div class="contenedor-resenas">
                 </div>
             </section>
+
+            <dialog id="modalAgregarResenaDetalle">
+                <form method="dialog" id="formAgregarResenaDetalle">
+                    <div class="formContainer">
+                        <h2>Ingrese la reseña</h2>
+
+                        <input type="hidden" name="cafeteria" id="cafeteriaDetalle">
+
+                        <div>
+                            <label for="tituloDetalle">título</label>
+                            <input id="tituloDetalle" name="titulo" required placeholder="Muy rico"/>
+                        </div>
+
+                        <div>
+                            <label for="nombreUsuarioDetalle">nombre del usuario</label>
+                            <input type="text" id="nombreUsuarioDetalle" name="nombre-usuario" required placeholder="Juan Pérez"/>
+                        </div>
+
+                        <div>
+                            <label for="descripcionDetalle">descripción</label>
+                            <input type="text" id="descripcionDetalle" name="descripcion" required placeholder="La mejor cafetería de la ciudad"/>
+                        </div>
+
+                        <div>
+                            <label for="valoracionDetalle">valoración</label>
+                            <input type="number" id="valoracionDetalle" name="valoracion" required min="1" max="5"/>
+                        </div>
+
+                        <button type="submit">Guardar</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <dialog id="loader">
+                <h2>Cargando...</h2>
+                <img src="https://media.tenor.com/On7kvXhzml4AAAAj/loading-gif.gif" alt="Cargando..."/>
+            </dialog>
         </main>
 
         <footer>
@@ -57,5 +96,7 @@
         </footer>
 
         <script src="js/det_caf_productos.js"></script>
+        <script src="js/resenas.js"></script>
+        <script src="js/det_caf_resenas.js"></script>
     </body>
 </html>
