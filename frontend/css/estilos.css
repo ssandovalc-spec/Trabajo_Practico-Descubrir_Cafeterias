@@ -305,3 +305,97 @@ footer p {
     transform: translateY(-5px);
     box-shadow: black;
 }
+
+
+/* FORMULARIO DE CAFETERIAS */
+
+.formulario-cafeteria {
+    background-color: #FFFDF8;
+    margin: 30px 40px;
+    padding: 25px;
+    border: 1px solid #C9B69F;
+    border-radius: 10px;
+}
+
+.formulario-cafeteria h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+#formulario-cafeteria {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#formulario-cafeteria input,
+#formulario-cafeteria textarea,
+#formulario-cafeteria select {
+    padding: 10px;
+    border: 1px solid #C9B69F;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+}
+
+#formulario-cafeteria button {
+    background-color: #4B3025;
+    color: #FFFDF8;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+#formulario-cafeteria button:hover {
+    background-color: #725747;
+}
+
+
+/* BOTONES DE LAS TARJETAS DE CAFETERIAS */
+
+.tarjeta-cafeteria button {
+    background-color: #4B3025;
+    color: #FFFDF8;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.tarjeta-cafeteria button:hover {
+    background-color: #725747;
+}
+
+/* BOTON ELIMINAR */
+
+.tarjeta-cafeteria button:last-child {
+    background-color: #8B3838;
+}
+
+.tarjeta-cafeteria button:last-child:hover {
+    background-color: #682929;
+}
+
+/* TAMAÑO UNIFORME DE TARJETAS */
+
+.contenedor-cafeterias {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.enlace-cafeteria {
+    width: 350px;
+    display: flex;
+}
+
+.tarjeta-cafeteria {
+    width: 100%;
+    min-height: 300px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
