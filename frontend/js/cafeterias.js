@@ -34,11 +34,17 @@ async function crearCafeteria(event) {
         horario_cierre: document.getElementById("horario_cierre").value
     };
 
-    const metodo = cafeteriaEditando === null ? "POST" : "PUT";
+    let metodo;
+    let url;
 
-    const url = cafeteriaEditando === null
-        ? "/cafeterias"
-        : `/cafeterias/${cafeteriaEditando}`;
+    if (cafeteriaEditando === null) {
+        metodo = "POST";
+        url = "/cafeterias";
+    } 
+    else {
+        metodo = "PUT";
+        url = `/cafeterias/${cafeteriaEditando}`;
+    }
 
     try {
         const respuesta = await fetch(url, {
