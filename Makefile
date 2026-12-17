@@ -1,12 +1,12 @@
-.PHONY: start-db run-backend stop-db
+.PHONY: start-db run-backend stop-db start-backend
 
 start-db:
-	cd ./backend && docker-compose up -d
+	docker compose up -d postgres
 
 stop-db:
-	cd ./backend && docker-compose down
+	docker compose down
 
 start-backend:
-	cd ./backend && npm run start
+	npm run start
 
 run-backend: start-db start-backend
