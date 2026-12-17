@@ -48,6 +48,8 @@ make run-backend
 make start-db
 o
 cd ./backend && docker-compose up -d
+o
+cd backend && docker compose up -d
 ```
 ### Servidor:
 ```sh
