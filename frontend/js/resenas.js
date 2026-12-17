@@ -235,11 +235,6 @@ function abrirModalDeCargaResenas(){
     if (dialog) dialog.showModal();
 }
 
-// Abre el modal de filtrado de resenas
-function abrirModalDeFiltrarResenas(){
-    console.log("Abrir modal de filtrado de reseñas");
-}
-
 // Abre el modal de modificacion de resenas
 function abrirModalDeModificarResenas(resena){
     const form = document.getElementById("formDeModificarResena");

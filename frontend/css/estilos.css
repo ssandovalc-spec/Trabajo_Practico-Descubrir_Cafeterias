@@ -56,6 +56,9 @@ footer p {
 .container {
     padding: 0px;
 }
+.gestion-resenas {
+    padding: 10px;
+}
 
 .card-list {
     display: grid;
@@ -114,7 +117,7 @@ footer p {
 /* GESTION DE PRODUCTOS EN ADMINISTRACION */
 
 .gestion-productos {
-    margin: 30px 40px;
+    padding: 10px;
 }
 
 .gestion-productos h2 {
