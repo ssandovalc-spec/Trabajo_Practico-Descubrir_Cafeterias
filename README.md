@@ -74,6 +74,10 @@ Las cafeterías se relacionan con productos y reseñas.
 ```sh
 cp .env.example .env
 ```
+3. Descargar las dependencias ejecutando:
+```sh
+npm --prefix backend install
+```
 
 ## Cómo ejecutar el proyecto
 Desde la carpeta principal:
