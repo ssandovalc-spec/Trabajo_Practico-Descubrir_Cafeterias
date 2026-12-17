@@ -23,6 +23,7 @@ descubrir_cafeterias/
 │   │   └── resenas.js
 │   ├── db.js
 │   ├── package.json
+│   ├── package-lock.json
 │   └── server.js
 ├── database/
 │   ├── cafeterias.js
@@ -33,16 +34,26 @@ descubrir_cafeterias/
 ├── frontend/
 │   ├── assets/
 │   ├── css/
-│   │   └── estilos.css
+│   │   ├── estilos.css
+│   │   └── inicio.css
 │   ├── js/
+│   │   ├── admi_productos.js
+│   │   ├── administracion.js
+│   │   ├── cafeterias.js
+│   │   ├── det_caf_productos.js
+│   │   ├── det_caf_resenas.js
+│   │   ├── inicio.js
+│   │   └── resenas.js
 │   ├── administracion.html
 │   ├── cafeterias.html
 │   ├── detalle_cafeteria.html
 │   └── index.html
-├── docker-compose.yaml
 ├── .env.example
+├── .gitignore
 ├── Makefile
+├── docker-compose.yaml
 ├── package.json
+├── package-lock.json
 └── README.md
 ```
 
@@ -90,6 +101,7 @@ Con Make:
 ```sh
 make run-backend
 ```
+
 El servidor estará disponible en:
 http://localhost:3000
 

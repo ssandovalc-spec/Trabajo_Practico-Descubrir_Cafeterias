@@ -26,9 +26,38 @@
                 <p>Encontrá nuevos lugares para disfrutar de un buen café.</p>
             </section>
 
+            <section class="formulario-cafeteria">
+                <h2>Agregar cafetería</h2>
+
+                <form id="formulario-cafeteria">
+                    <input type="text" id="nombre" placeholder="Nombre" required>
+                    <textarea id="descripcion" placeholder="Descripción"></textarea>
+
+                    <input type="text" id="telefono" placeholder="Teléfono">
+
+                    <select id="tipo" required>
+                        <option value="">Seleccionar tipo</option>
+                        <option value="pet_friendly">Pet friendly</option>
+                        <option value="tematica">Temática</option>
+                        <option value="literaria">Literaria</option>
+                        <option value="especialidad">Especialidad</option>
+                    </select>
+
+                    <input type="text" id="ubicacion" placeholder="Ubicación">
+                    <label for="horario_apertura">Horario de apertura:</label>
+
+                    <input type="time" id="horario_apertura">
+                    <label for="horario_cierre">Horario de cierre:</label>
+
+                    <input type="time" id="horario_cierre">
+
+                    <button type="submit" id="boton-guardar">Crear cafetería</button>
+                    <button type="button" id="boton-cancelar" style="display: none;">Cancelar</button>
+                </form>
+            </section>
+
             <section class="listado-cafeterias">
                 <h2>Cafeterías disponibles</h2>
-
                 <div class="contenedor-cafeterias" id="contenedor-cafeterias">
                 </div>
             </section>

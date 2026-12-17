@@ -2,8 +2,10 @@
 <html lang="es">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Descubrir Cafeterías</title>
         <link rel="stylesheet" href="css/estilos.css">
+        <link rel="stylesheet" href="css/inicio.css">
     </head>
 
     <body>
@@ -18,43 +20,51 @@
             </nav>
         </header>
 
-        <main class="seccion-principal">
-            <section class="sp-contenido">
-                <h2>Descubrí tu próximo café favorito</h2>
+        <main class="inicio-principal">
+            <section class="portada">
+                <div class="portada-contenido">
+                    <span class="portada-etiqueta">DESCUBRÍ · DISFRUTÁ · COMPARTÍ</span>
 
-                <p>Explorá cafeterías de especialidad, conocé nuevos sabores
-                y encontrá ese lugar perfecto para disfrutar de un buen café.</p>
-            </section>
+                    <h2>Descubrí tu próximo café favorito</h2>
+                    <p>Explorá cafeterías de especialidad, conocé nuevos sabores
+                    y encontrá ese lugar perfecto para disfrutar de un buen café.</p>
+                    <a href="cafeterias.html" class="boton-explorar">Explorar Cafeterías</a>
+                </div>
 
-            <section class="cafeterias-destacadas">
-                <h2>Cafeterías para descubrir</h2>
-                <p>Lugares que vale la pena visitar.</p>
-
-                <div class="contenedor-cafeterias">
-                    <div class="tarjeta-cafeteria">
-                        <img src=" " alt="Interior de una cafetería de especialidad">
-                        <h3>Café del Bosque</h3>
-                        <p>Un espacio acogedor para disfrutar de café de especialidad.</p>
-                    </div>
-
-                    <div class="tarjeta-cafeteria">
-                        <img src=" " alt="Interior de una cafetería de especialidad">
-                        <h3>Café del Bosque</h3>
-                        <p>Un espacio acogedor para disfrutar de café de especialidad.</p>
-                    </div>
-
-                    <div class="tarjeta-cafeteria">
-                        <img src=" " alt="Interior de una cafetería de especialidad">
-                        <h3>Café del Bosque</h3>
-                        <p>Un espacio acogedor para disfrutar de café de especialidad.</p>
-                    </div>
+                <div class="portada-imagen">
+                    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31" alt="Taza de café en una cafetería">
                 </div>
             </section>
+
+            <section class="inicio-destacadas">
+                <div class="seccion-encabezado">
+                    <span>PARA CONOCER</span>
+                    <h2>Cafeterías para descubrir</h2>
+                    <p>Algunos lugares que podrían convertirse en tus favoritos.</p>
+                </div>
+
+                <div class="inicio-tarjetas" id="cafeterias-destacadas">
+
+                </div>
+
+                <a href="cafeterias.html" class="enlace-ver-mas">Ver todas las cafeterias --></a>
+            </section>
+
+            <section class="descubrimiento">
+            <div>
+                <span>¿NO SABÉS DÓNDE IR?</span>
+                <h2>Dejá que te sorprendamos.</h2>
+                <p>Descubrí una cafetería al azar y encontrá tu próximo lugar favorito.</p>
+                <button id="btnSorprendeme" type="button">Sorprendeme</button>
+                <p id="resultado-aleatorio" aria-live="polite"></p>
+            </div>
+        </section>
         </main>
 
         <footer>
             <p>Descubrir Cafeterías 2026</p>
             <p>Descubrí nuevos lugares, disfrutá nuevos sabores.</p>
-        </footer>        
+        </footer>
+        <script src="js/inicio.js"></script>
     </body>
 </html>
